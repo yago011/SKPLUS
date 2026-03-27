@@ -121,6 +121,7 @@ async def require_admin(user: dict = Depends(get_current_user)):
 # HEALTH
 # ─────────────────────────────────────────────
 @app.get("/health")
+@app.get("/api/health")
 async def health():
     return {"ok": True, "ts": datetime.now(timezone.utc).isoformat()}
 

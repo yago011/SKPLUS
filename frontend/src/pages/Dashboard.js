@@ -73,7 +73,7 @@ export default function Dashboard() {
           <div key={key} data-testid={`metric-${key}`}
             className={`bg-gradient-to-br ${COLOR_MAP[color]} to-transparent border rounded-xl p-5 relative overflow-hidden group hover:scale-[1.02] transition-transform`}>
             <p className="text-xs uppercase tracking-wider text-[#64748b] mb-2">{label}</p>
-            <p className="text-3xl font-bold text-white">{metrics ? (metrics[key] ?? 0) : '–'}</p>
+            <p className="text-3xl font-bold text-white">{metrics !== null ? (metrics[key] ?? 0) : <span className="text-[#64748b] text-2xl">...</span>}</p>
             <Icon size={32} weight="duotone" className={`absolute bottom-3 right-3 opacity-20 group-hover:opacity-40 transition-opacity ${ICON_COLOR[color]}`} />
           </div>
         ))}
